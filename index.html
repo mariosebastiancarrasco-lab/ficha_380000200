@@ -22,6 +22,18 @@
       overflow: hidden;
       border-top: 5px solid #0056b3;
     }
+    .ficha-imagen {
+      width: 100%;
+      height: 240px;
+      background-color: #e9ecef;
+      overflow: hidden;
+    }
+    .ficha-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .ficha-header {
       background-color: #f8f9fa;
       padding: 20px;
@@ -62,6 +74,29 @@
       color: #212529;
       text-align: right;
     }
+    .ficha-streetview {
+      padding: 0 20px 20px 20px;
+    }
+    .ficha-streetview h2 {
+      font-size: 1rem;
+      color: #495057;
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
+    .streetview-contenedor {
+      width: 100%;
+      height: 250px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #dee2e6;
+      background-color: #e9ecef;
+    }
+    .streetview-contenedor iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
     .ficha-footer {
       background-color: #f8f9fa;
       padding: 15px 20px;
@@ -87,6 +122,11 @@
 <body>
 
   <div class="ficha-tecnica">
+    
+    <!-- SECCIÓN SUPERIOR: IMAGEN DESDE GOOGLE DRIVE -->
+    <div class="ficha-imagen">
+  <img src="https://drive.google.com/thumbnail?id=1aVbQBoqyuDNkizbJ8a2SLQMwodRLNMkM&sz=w1000" alt="Fachada Escuela N° 396 Dr. Antonio Rocha Solórzano">
+  </div>
     <div class="ficha-header">
       <span class="cue-badge">CUE: 380000200</span>
       <h1>ESCUELA N 396 DR ANTONIO ROCHA SOLÓRZANO</h1>
@@ -111,12 +151,25 @@
       </div>
     </div>
 
+    <!-- SECCIÓN INFERIOR: GOOGLE STREET VIEW -->
+    <div class="ficha-streetview">
+      <h2>Vista de calle (Street View):</h2>
+      <div class="streetview-contenedor">
+        <!-- Reemplaza el src del iframe con el código de insertar de Google Maps si quieres ajustar el ángulo exacto -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!4v1796487015895!6m8!1m7!1sYzXp73oC6DdPTUsQp7bJsA!2m2!1d-24.19720402622118!2d-65.30938111323209!3f213.85!4f4.409999999999997!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
     <div class="ficha-footer">
       <a href="https://mariosebastiancarrasco-lab.github.io/380000200_esc-396-rocha-s_ssj/">
         Ver ubicación en el mapa
       </a>
-    </div>
-  </div>
+     </div>
 
 </body>
 </html>
