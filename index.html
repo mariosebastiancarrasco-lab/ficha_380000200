@@ -1,20 +1,17 @@
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ficha Técnica - Escuela N° 396</title>
   <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #f4f7f6;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
       padding: 20px;
       margin: 0;
-      overflow-y: auto;            /* scroll de la página */
     }
     .ficha-tecnica {
       background-color: #ffffff;
@@ -22,64 +19,170 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       max-width: 600px;
       width: 100%;
-      max-height: calc(100vh - 40px);  /* alto máximo = pantalla */
-      overflow-y: auto;                /* scroll dentro de la ficha */
-      overflow-x: hidden;
+      overflow: hidden;
       border-top: 5px solid #0056b3;
-      scrollbar-width: thin;                       /* Firefox */
-      scrollbar-color: #0056b3 #e9ecef;
     }
-    .ficha-tecnica::-webkit-scrollbar { width: 10px; }
-    .ficha-tecnica::-webkit-scrollbar-track { background: #e9ecef; }
-    .ficha-tecnica::-webkit-scrollbar-thumb {
-      background: #0056b3;
-      border-radius: 6px;
+    .ficha-imagen {
+      width: 100%;
+      height: 240px;
+      background-color: #e9ecef;
+      overflow: hidden;
     }
-    .ficha-tecnica::-webkit-scrollbar-thumb:hover { background: #003f85; }
-
-    .ficha-imagen { width: 100%; height: 240px; background-color: #e9ecef; overflow: hidden; }
-    .ficha-imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ficha-header { background-color: #f8f9fa; padding: 20px; border-bottom: 1px solid #e9ecef; }
+    .ficha-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ficha-header {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-bottom: 1px solid #e9ecef;
+    }
     .ficha-header .cue-badge {
-      display: inline-block; background-color: #0056b3; color: #fff;
-      font-size: 0.85rem; font-weight: bold; padding: 4px 10px;
-      border-radius: 4px; margin-bottom: 8px;
+      display: inline-block;
+      background-color: #0056b3;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
     }
-    .ficha-header h1 { margin: 0; font-size: 1.4rem; color: #212529; }
-    .ficha-body { padding: 20px; }
+    .ficha-header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #212529;
+    }
+    .ficha-body {
+      padding: 20px;
+    }
     .dato-grupo {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 12px 0; border-bottom: 1px solid #f1f3f5;
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f3f5;
     }
-    .dato-grupo:last-child { border-bottom: none; }
-    .dato-label { font-weight: 600; color: #495057; }
-    .dato-valor { color: #212529; text-align: right; }
-    .ficha-streetview { padding: 0 20px 20px 20px; }
-    .ficha-streetview h2 { font-size: 1rem; color: #495057; margin: 0 0 10px 0; font-weight: 600; }
+    .dato-grupo:last-child {
+      border-bottom: none;
+    }
+    .dato-label {
+      font-weight: 600;
+      color: #495057;
+    }
+    .dato-valor {
+      color: #212529;
+      text-align: right;
+    }
+    .ficha-streetview {
+      padding: 0 20px 20px 20px;
+    }
+    .ficha-streetview h2 {
+      font-size: 1rem;
+      color: #495057;
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
     .streetview-contenedor {
-      width: 100%; height: 250px; border-radius: 6px; overflow: hidden;
-      border: 1px solid #dee2e6; background-color: #e9ecef;
+      width: 100%;
+      height: 250px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #dee2e6;
+      background-color: #e9ecef;
     }
-    .streetview-contenedor iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .streetview-contenedor iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Contenedor de botones uno al lado del otro */
     .ficha-footer {
-      background-color: #f8f9fa; padding: 15px 20px;
-      border-top: 1px solid #e9ecef; text-align: right;
+      background-color: #f8f9fa;
+      padding: 15px 20px;
+      border-top: 1px solid #e9ecef;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
+
+    /* Estilo idéntico para ambos botones */
+    .btn-abrir-grafico,
     .btn-mapa {
-      display: inline-block; background-color: #28a745; color: #fff;
-      text-decoration: none; padding: 8px 16px; border-radius: 4px;
-      font-size: 0.9rem; font-weight: 600; transition: background-color 0.2s;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0056b3;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: background-color 0.2s;
     }
-    .btn-mapa:hover { background-color: #218838; }
+
+    .btn-abrir-grafico:hover,
+    .btn-mapa:hover {
+      background-color: #004494;
+    }
+
+    /* Estilos del Popup (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-contenido {
+      position: relative;
+      background-color: #ffffff;
+      padding: 25px 15px 15px 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      max-width: 95%;
+      overflow-x: auto;
+    }
+    .btn-cerrar-grafico {
+      position: absolute;
+      top: 4px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      font-weight: bold;
+      color: #555555;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-cerrar-grafico:hover {
+      color: #000000;
+    }
   </style>
 </head>
 <body>
 
   <div class="ficha-tecnica">
-
+    
+    <!-- SECCIÓN SUPERIOR: IMAGEN DESDE GOOGLE DRIVE -->
     <div class="ficha-imagen">
-      <img src="https://drive.google.com/thumbnail?id=1aVbQBoqyuDNkizbJ8a2SLQMwodRLNMkM&sz=w1000"
-           alt="Fachada Escuela N° 396 Dr. Antonio Rocha Solórzano">
+      <img src="https://drive.google.com/thumbnail?id=1aVbQBoqyuDNkizbJ8a2SLQMwodRLNMkM&sz=w1000" alt="Fachada Escuela N° 396 Dr. Antonio Rocha Solórzano">
     </div>
 
     <div class="ficha-header">
@@ -106,24 +209,64 @@
       </div>
     </div>
 
+    <!-- SECCIÓN INFERIOR: GOOGLE STREET VIEW -->
     <div class="ficha-streetview">
       <h2>Vista de calle (Street View):</h2>
       <div class="streetview-contenedor">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!4v1796487015895!6m8!1m7!1sYzXp73oC6DdPTUsQp7bJsA!2m2!1d-24.19720402622118!2d-65.30938111323209!3f213.85!4f4.409999999999997!5f0.7820865974627469"
-          allowfullscreen
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!4v1796487015895!6m8!1m7!1sYzXp73oC6DdPTUsQp7bJsA!2m2!1d-24.19720402622118!2d-65.30938111323209!3f213.85!4f4.409999999999997!5f0.7820865974627469" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
       </div>
     </div>
 
+    <!-- PIE DE FICHA CON AMBOS BOTONES ALINEADOS -->
     <div class="ficha-footer">
-      <a class="btn-mapa" href="https://mariosebastiancarrasco-lab.github.io/380000200_esc-396-rocha-s_ssj/" target="_blank" rel="noopener noreferrer">
+      <button type="button" class="btn-abrir-grafico" onclick="abrirPopupGrafico()">
+        Ver gráfico estadístico
+      </button>
+
+      <a href="https://mariosebastiancarrasco-lab.github.io/380000200_esc-396-rocha-s_ssj/" class="btn-mapa">
         Ver ubicación en el mapa
       </a>
     </div>
 
   </div>
+
+  <!-- ESTRUCTURA DEL POPUP (MODAL) -->
+  <div id="modalGrafico" class="modal-overlay" onclick="cerrarPopupFuera(event)">
+    <div class="modal-contenido">
+      <button type="button" class="btn-cerrar-grafico" onclick="cerrarPopupGrafico()" aria-label="Cerrar">&times;</button>
+      
+      <iframe 
+        width="365" 
+        height="346" 
+        seamless 
+        frameborder="0" 
+        scrolling="no" 
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQJBoSGtMkqifP-DxOz1GqGl9Q7AvC5yS8EQAM9BRjNRQ5kNeh1JD-R2WKcKGwk0aeXkSv76wE9iyEK/pubchart?oid=205541820&format=interactive">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- LÓGICA JAVASCRIPT -->
+  <script>
+    function abrirPopupGrafico() {
+      document.getElementById('modalGrafico').style.display = 'flex';
+    }
+
+    function cerrarPopupGrafico() {
+      document.getElementById('modalGrafico').style.display = 'none';
+    }
+
+    function cerrarPopupFuera(evento) {
+      if (evento.target.id === 'modalGrafico') {
+        cerrarPopupGrafico();
+      }
+    }
+  </script>
 
 </body>
 </html>
